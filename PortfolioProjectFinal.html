@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bryce Lombardo — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --off-white: #f5f2ec;
+      --gold: #b8972a;
+      --gold-light: #e8d080;
+      --gold-dark: #7a6318;
+      --border: rgba(184,151,42,0.25);
+      --card-bg: #faf8f3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--off-white);
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 4rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--off-white);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold-light); }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(184,151,42,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184,151,42,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    .hero-glow {
+      position: absolute;
+      top: 20%; right: -10%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(184,151,42,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3.5rem, 7vw, 6.5rem);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.35s forwards;
+    }
+    .hero-name em { font-style: italic; color: var(--gold-light); }
+    .hero-tagline {
+      max-width: 540px;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: rgba(245,242,236,0.65);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.5s forwards;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.65s forwards;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      background: var(--gold);
+      color: var(--black);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      background: transparent; color: var(--off-white);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(245,242,236,0.3); cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-2px); }
+    .hero-stats {
+      display: flex; gap: 3rem;
+      margin-top: 5rem; padding-top: 2rem;
+      border-top: 0.5px solid var(--border);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.8s forwards;
+    }
+    .stat-num { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--gold-light); }
+    .stat-label { font-size: 0.75rem; color: rgba(245,242,236,0.45); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.1rem; }
+
+    /* ── SECTIONS ── */
+    .section-divider {
+      width: 100%; height: 0.5px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem; color: var(--gold);
+      letter-spacing: 0.18em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15; margin-bottom: 2rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { padding: 7rem 4rem; max-width: 900px; margin: 0 auto; }
+    .bio-text {
+      font-size: 1.05rem; line-height: 1.85;
+      color: rgba(245,242,236,0.72); margin-bottom: 1.5rem;
+    }
+    /* placeholder blocks */
+    .placeholder-line {
+      height: 1.1em;
+      background: rgba(184,151,42,0.1);
+      border-radius: 2px;
+      margin-bottom: 0.65rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .placeholder-line::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(184,151,42,0.15) 50%, transparent 100%);
+      animation: shimmer 1.8s infinite;
+    }
+    .placeholder-line.short { width: 60%; }
+    .placeholder-line.med   { width: 80%; }
+    .placeholder-line.full  { width: 100%; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem; margin-top: 2.5rem;
+    }
+    .skill-tag {
+      padding: 0.5rem 0.85rem;
+      border: 0.5px solid var(--border);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem; color: var(--gold-light);
+      letter-spacing: 0.05em; text-align: center;
+      background: rgba(184,151,42,0.04);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .skill-tag:hover { background: rgba(184,151,42,0.1); border-color: var(--gold); }
+    .skill-tag.empty {
+      color: rgba(184,151,42,0.3);
+      border-style: dashed;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { padding: 7rem 4rem; max-width: 1100px; margin: 0 auto; }
+    .project-card {
+      background: var(--card-bg);
+      color: #0a0a0a;
+      margin-bottom: 3rem;
+      border: 0.5px solid rgba(184,151,42,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+      overflow: hidden;
+    }
+    .project-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+    .project-card-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .project-info {
+      padding: 2.5rem;
+      border-right: 0.5px solid rgba(184,151,42,0.2);
+    }
+    .project-details {
+      padding: 2.5rem;
+      background: #f0ece2;
+    }
+    .project-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 4rem; color: rgba(184,151,42,0.15);
+      line-height: 1; margin-bottom: 0.5rem;
+    }
+    .project-type-tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      background: var(--gold-dark); color: var(--gold-light);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .project-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem; color: #0a0a0a;
+      margin-bottom: 0.75rem; line-height: 1.2;
+    }
+    .project-title.empty {
+      color: rgba(10,10,10,0.25);
+      font-style: italic;
+    }
+    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.5rem; }
+    .tech-badge {
+      padding: 0.2rem 0.55rem;
+      background: rgba(10,10,10,0.08);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem; color: var(--gold-dark);
+      border: 0.5px solid rgba(184,151,42,0.3);
+    }
+    .tech-badge.empty {
+      color: rgba(122,99,24,0.35);
+      border-style: dashed;
+    }
+    .detail-section { margin-bottom: 1.5rem; }
+    .detail-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem; color: var(--gold-dark);
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .detail-placeholder {
+      height: 0.9em;
+      background: rgba(122,99,24,0.12);
+      border-radius: 2px; margin-bottom: 0.5rem;
+      position: relative; overflow: hidden;
+    }
+    .detail-placeholder::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(184,151,42,0.12) 50%, transparent);
+      animation: shimmer 1.8s infinite;
+    }
+    .detail-placeholder.short { width: 55%; }
+    .detail-placeholder.med   { width: 78%; }
+    .detail-placeholder.full  { width: 100%; }
+
+    /* screenshot box */
+    .screenshot-box {
+      margin-top: 1.5rem;
+      border: 1.5px dashed rgba(122,99,24,0.35);
+      padding: 2rem 1rem;
+      text-align: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: rgba(122,99,24,0.5);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── CONTACT ── */
+    #contact { padding: 7rem 4rem; max-width: 1000px; margin: 0 auto; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+    .contact-card {
+      padding: 2rem 2.5rem;
+      border: 0.5px solid var(--border);
+      background: rgba(184,151,42,0.03);
+      transition: background 0.2s;
+    }
+    .contact-card:hover { background: rgba(184,151,42,0.07); }
+    .contact-card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem; color: var(--gold-light);
+      margin-bottom: 1.5rem;
+    }
+    .contact-item { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem; }
+    .contact-icon {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem; color: var(--gold);
+      letter-spacing: 0.05em; padding-top: 0.25rem; min-width: 28px;
+    }
+    .contact-val { font-size: 0.9rem; color: rgba(245,242,236,0.75); line-height: 1.5; }
+    .contact-val a { color: var(--gold-light); text-decoration: none; border-bottom: 1px solid rgba(232,208,128,0.3); padding-bottom: 1px; }
+    .contact-val a:hover { border-color: var(--gold-light); }
+    .resume-note { font-size: 0.78rem; color: rgba(245,242,236,0.35); margin-top: 1rem; font-family: 'DM Mono', monospace; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2rem 4rem;
+      border-top: 0.5px solid var(--border);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem; color: rgba(245,242,236,0.3); letter-spacing: 0.08em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmer {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      #home { padding: 7rem 1.5rem 3rem; }
+      #about, #projects, #contact { padding: 5rem 1.5rem; }
+      .project-card-inner { grid-template-columns: 1fr; }
+      .project-info { border-right: none; border-bottom: 0.5px solid rgba(184,151,42,0.2); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-logo">BL</a> 
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section id="home">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+
+    <p class="hero-eyebrow">CIS Portfolio — Morris County School of Technology</p>
+
+    <h1 class="hero-name">
+      <br><em>Bryce Lombardo</em>
+    </h1>
+
+    <p class="hero-tagline">
+      Your one or two sentence professional summary goes here. Describe who you are, what you build, and where you're headed career-wise.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div> 
+        <div class="stat-label">Languages Used</div>
+      </div>
+      <div>
+        <div class="stat-num">Finance</div> 
+        <div class="stat-label">Investor</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about">
+    <p class="section-label reveal">01 — Biography</p>
+    <h2 class="section-title reveal">Who I Am</h2>
+
+    <!-- Replace each <p class="bio-text"> block with your own writing -->
+    <p class="bio-text reveal">
+      <!-- Paragraph 1: Who you are, school, career interest -->
+      <span style="color:rgba(184,151,42,0.4); font-family:'DM Mono',monospace; font-size:0.8rem;">[ Replace with your intro paragraph ]</span>
+    </p>
+    <p class="bio-text reveal">
+      <!-- Paragraph 2: Technical background, what you've worked on -->
+      <span style="color:rgba(184,151,42,0.4); font-family:'DM Mono',monospace; font-size:0.8rem;">[ Replace with your technical background paragraph ]</span>
+    </p>
+    <p class="bio-text reveal">
+      <!-- Paragraph 3: Career goals -->
+      <span style="color:rgba(184,151,42,0.4); font-family:'DM Mono',monospace; font-size:0.8rem;">[ Replace with your career goals paragraph ]</span>
+    </p>
+
+    <!-- Add/remove skill tags as needed -->
+    <div class="skills-grid reveal">
+      <div class="skill-tag">Skill 1</div>
+      <div class="skill-tag">Skill 2</div>
+      <div class="skill-tag">Skill 3</div>
+      <div class="skill-tag">Skill 4</div>
+      <div class="skill-tag">Skill 5</div>
+      <div class="skill-tag">Skill 6</div>
+      <div class="skill-tag empty">+ Add More</div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ══ PROJECTS ══ -->
+  <section id="projects">
+    <div class="projects-header">
+      <p class="section-label reveal">02 — Project Showcase</p>
+      <h2 class="section-title reveal">What I've Built</h2>
+    </div>
+
+    <!-- ── PROJECT 1: Market Gene ── -->
+    <div class="project-card reveal">
+      <div class="project-card-inner">
+        <div class="project-info">
+          <div class="project-number">01</div>
+          <span class="project-type-tag">Java</span>
+          <h3 class="project-title">Market Gene</h3>
+          <p style="font-size:0.9rem; line-height:1.7; color:#4a4540; margin-bottom:1rem;">
+                Investors often struggle to narrow down stock picks or validate trade setups without a structured framework. Market Gene solves this by asking them a couple of questions, then returning stock recommendations. A separate futures module applies ICT confluence analysis to ES futures setups, scoring trade strength and projecting potential profit per contract.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-badge">Java</span>
+            <span class="tech-badge">ICT Concepts</span>
+          </div>
+        </div>
+        <div class="project-details">
+          <div class="detail-section">
+            <div class="detail-label">Design Thinking</div>
+            <p style="font-size:0.875rem; line-height:1.7; color:#4a4540;">
+                I structured the program around two completely different market workflows: stocks and futures, both accessible from a persistent main menu loop. The futures module accumulates confluence points across four conditions and maps the total to a risk tier, giving the user a meaningful, graduated output rather than a simple buy or sell.
+            </p>
+          </div>
+          <div class="detail-section">
+            <div class="detail-label">Challenge Overcome</div>
+            <p style="font-size:0.875rem; line-height:1.7; color:#4a4540;">
+                Handling invalid user inputs without crashing the program was the core challenge. I added input validation at every prompt and a default case in each switch statement.
+            </p>
+          </div>
+          <div class="detail-section">
+            <div class="detail-label">Code / Demo</div>
+            <a href="https://github.com/Bryce-L2" target="_blank" style="font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--gold-dark); text-decoration:none; border-bottom:1px solid rgba(122,99,24,0.3);">→ View on GitHub</a>
+          </div>
+          <div class="screenshot-box">
+            [ Add a screenshot or terminal recording here ]<br>
+            <code style="font-size:0.7rem; color:rgba(122,99,24,0.5);">&lt;img src="marketgene.png" alt="Market Gene demo" style="max-width:100%;"&gt;</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROJECT 2: Stock Market Simulator ── -->
+    <div class="project-card reveal">
+      <div class="project-card-inner">
+        <div class="project-info">
+          <div class="project-number">02</div>
+          <span class="project-type-tag">GUI Application — Java</span>
+          <h3 class="project-title">Stock Market Simulator</h3>
+          <p style="font-size:0.9rem; line-height:1.7; color:#4a4540; margin-bottom:1rem;">
+                New investors have no way to practice trading before committing real capital. This paper trading simulator gives users $10,000 in virtual cash and a full trading interface. Search any ticker, and execute buys and sells at real 15 minute delayed prices pulled live from the Alpha Vantage API. A portfolio tracker displays current holdings, live value, and profit/loss in real time. Real chart data coming soon. 
+          </p>
+          <div class="tech-stack">
+            <span class="tech-badge">Java</span>
+            <span class="tech-badge">Java Swing</span>
+            <span class="tech-badge">Maven</span>
+            <span class="tech-badge">Alpha Vantage API</span>
+          </div>
+        </div>
+        <div class="project-details">
+          <div class="detail-section">
+            <div class="detail-label">Design Thinking</div>
+            <p style="font-size:0.875rem; line-height:1.7; color:#4a4540;">
+                I modeled the simulator around three core data structures: a cash balance, a holdings map, and a transaction history. Every trade routes through dedicated methods that update all three atomically, mirroring how a real brokerage account tracks positions. 
+            </p>
+          </div>
+          <div class="detail-section">
+            <div class="detail-label">Challenge Overcome</div>
+            <p style="font-size:0.875rem; line-height:1.7; color:#4a4540;">
+                The Alpha Vantage free tier allows only 25 API calls per day, and each stock search consumes two calls, one for the current price and one for the chart history. I had to carefully design the request flow to cache responses where possible and surface a clear error state when the daily limit was hit, so the app never silently fails.
+            </p>
+          </div>
+          <div class="detail-section">
+            <div class="detail-label">Code / Demo</div>
+            <a href="https://github.com/Bryce-L2" target="_blank" style="font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--gold-dark); text-decoration:none; border-bottom:1px solid rgba(122,99,24,0.3);">→ View on GitHub</a>
+          </div>
+          <div class="screenshot-box">
+            [ Add a screenshot of the trading UI here ]<br>
+            <code style="font-size:0.7rem; color:rgba(122,99,24,0.5);">&lt;img src="simulator.png" alt="Stock Simulator demo" style="max-width:100%;"&gt;</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROJECT 3: Bullish or Bearish AI ── -->
+    <div class="project-card reveal">
+      <div class="project-card-inner">
+        <div class="project-info">
+          <div class="project-number">03</div>
+          <span class="project-type-tag">AI / Machine Learning — Python</span>
+          <h3 class="project-title">Bullish or Bearish AI</h3>
+          <p style="font-size:0.9rem; line-height:1.7; color:#4a4540; margin-bottom:1rem;">
+                Project in process
+          </p>
+          <div class="tech-stack">
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">Machine Learning</span>
+
+          </div>
+        </div>
+        <div class="project-details">
+          <div class="detail-section">
+            <div class="detail-label">Design Thinking</div>
+            <p style="font-size:0.875rem; line-height:1.7; color:#4a4540;">
+                almost done
+            </p>
+          </div>
+          <div class="detail-section">
+            <div class="detail-label">Challenge Overcome</div>
+            <p style="font-size:0.875rem; line-height:1.7; color:#4a4540;">
+                coming soon
+            </p>
+          </div>
+          <div class="detail-section">
+            <div class="detail-label">Status</div>
+            <p style="font-family:'DM Mono',monospace; font-size:0.72rem; color:#a08020; letter-spacing:0.05em;">
+              demo
+            </p>
+            <a href="https://github.com/Bryce-L2" target="_blank" style="font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--gold-dark); text-decoration:none; border-bottom:1px solid rgba(122,99,24,0.3);">→ View on GitHub</a>
+          </div>
+          <div class="screenshot-box">
+            [ Add a screenshot or output sample here ]<br>
+            <code style="font-size:0.7rem; color:rgba(122,99,24,0.5);">&lt;img src="bullbear.png" alt="Bullish or Bearish AI demo" style="max-width:100%;"&gt;</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROJECT 4: OBD-II RPM LED Visualizer ── -->
+    <div class="project-card reveal">
+      <div class="project-card-inner">
+        <div class="project-info">
+          <div class="project-number">04</div>
+          <span class="project-type-tag">C++ / Arduino</span>
+          <h3 class="project-title">OBD-II RPM LED Visualizer</h3>
+          <p style="font-size:0.9rem; line-height:1.7; color:#4a4540; margin-bottom:1rem;">
+                Factory dashboards give drivers almost no feedback on engine behavior. This project reads live RPM data from a vehicle's OBD-II port via a Freematics UART adapter and maps it onto a NeoPixel strip with bouncy physics. The LEDs climb purple, fade to pink, then white as RPM rises, and the full strip strobes white at redline. Built and tested on a 2017 Ford Fusion Energi, but compatible with any OBD-II vehicle (1996+).          </p>
+          <div class="tech-stack">
+            <span class="tech-badge">C++ / Arduino</span>
+            <span class="tech-badge">OBD-II UART (Freematics)</span>
+            <span class="tech-badge">Adafruit NeoPixel</span>
+            <span class="tech-badge">Hardware Serial</span>
+            <span class="tech-badge">OBD-II / PID_RPM</span>
+            <span class="tech-badge">Arduino Uno R3</span>
+          </div>
+        </div>
+        <div class="project-details">
+          <div class="detail-section">
+            <div class="detail-label">Design Thinking</div>
+            <p style="font-size:0.875rem; line-height:1.7; color:#4a4540;">
+                I designed the system in three layers: communication using the freematics to talk to the Arduino to get real data from the car’s ECU, physics, a bounce algorithm that rises fast and falls naturally for a realistic feel, and output using NeoPixel color gradient mapped across the RPM range with a redline strobe effect. Separating the layers made it easy to test and tune each one independently.            </p>
+          </div>
+          <div class="detail-section">
+            <div class="detail-label">Challenge Overcome</div>
+            <p style="font-size:0.875rem; line-height:1.7; color:#4a4540;">
+                The Freematics adapter uses hardware serial on pins D0/D1, which conflict with the Arduino's USB upload port. Every sketch upload requires unplugging D0 and D1, uploading, then reconnecting. I also traced an early wiring issue to the VCC pin: the adapter is powered by the OBD-II port directly, and connecting its VCC to the Arduino's 5V rail caused conflicts that corrupted serial communication.            </p>
+          </div>
+          <div class="detail-section">
+            <div class="detail-label">Code / Demo</div>
+            <a href="https://github.com/Bryce-L2" target="_blank" style="font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--gold-dark); text-decoration:none; border-bottom:1px solid rgba(122,99,24,0.3);">→ View on GitHub</a>
+          </div>
+          <div class="screenshot-box">
+            [ Add a photo or video of the LED strip in action here ]<br>
+            <code style="font-size:0.7rem; color:rgba(122,99,24,0.5);">&lt;img src="obd2.png" alt="OBD-II LED Visualizer demo" style="max-width:100%;"&gt;</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ══ CONTACT ══ -->
+  <section id="contact">
+    <p class="section-label reveal">03 — Resume & Contact</p>
+    <h2 class="section-title reveal">Let's Connect</h2>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="contact-card-title">Resume</div>
+        <p style="font-size:0.9rem; color:rgba(245,242,236,0.6); line-height:1.7; margin-bottom:1.5rem;">
+          Download my current technical resume to review my skills, project history, and academic background.
+        </p>
+        <!-- Add your resume PDF file to the same folder, then update the href below -->
+        <a href="resume.pdf" class="btn-primary" download style="font-size:0.78rem;">
+          Download Resume (PDF)
+        </a>
+        <p class="resume-note">→ Add resume.pdf to your project folder before deploying</p>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="contact-card-title">Contact</div>
+        <div class="contact-item">
+          <span class="contact-icon">EMAIL</span>
+          <span class="contact-val">
+            <a href="mailto:your@email.com">your@email.com</a>
+          </span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">GH</span>
+          <span class="contact-val">
+            <a href="https://github.com/yourusername" target="_blank">github.com/yourusername</a>
+          </span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">LI</span>
+          <span class="contact-val">
+            <a href="https://linkedin.com/in/yourprofile" target="_blank">linkedin.com/in/yourprofile</a>
+            <br><span style="font-size:0.75rem; color:rgba(245,242,236,0.35);">(optional)</span>
+          </span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">SCHL</span>
+          <span class="contact-val" style="color:rgba(245,242,236,0.5);">
+            Your School Name<br>
+            Your Program / Department
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <footer>
+    <p>© 2026 Your Name — Your School &nbsp;·&nbsp; Built with HTML, CSS & JS</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
